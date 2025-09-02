@@ -1,0 +1,112 @@
+#include <iostream>
+#include <fstream>
+
+void createHTMLFile(const std::string& filename, const std::string& content) {
+    std::ofstream file(filename);
+    if (file.is_open()) {
+        file << content;
+        file.close();
+        std::cout << "File created: " << filename << std::endl;
+    } else {
+        std::cerr << "Unable to create file: " << filename << std::endl;
+    }
+}
+
+int main() {
+    std::string indexContent = R"(
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>KHUZICYBER</title>
+        <style>
+            body {
+                background-color: #1a1a1a;
+                color: #ffffff;
+                font-family: Arial, sans-serif;
+                text-align: center;
+            }
+            h1 {
+                font-size: 3em;
+                margin-top: 50px;
+            }
+            nav {
+                margin: 20px 0;
+            }
+            a {
+                color: #00ff00;
+                text-decoration: none;
+                margin: 0 15px;
+            }
+            a:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>KHUZICYBER</h1>
+        <nav>
+            <a href="hacking_links.html">Hacking Links</a>
+            <a href="hacking_learning.html">Hacking Learning</a>
+            <a href="cybersecurity_learning.html">Cybersecurity Learning</a>
+        </nav>
+    </body>
+    </html>
+    )";
+
+    std::string hackingLinksContent = R"(
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hacking Links - KHUZICYBER</title>
+    </head>
+    <body>
+        <h1>Hacking Links</h1>
+        <p>Here you can find various resources and links related to hacking.</p>
+        <a href="index.html">Back to Home</a>
+    </body>
+    </html>
+    )";
+
+    std::string hackingLearningContent = R"(
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Hacking Learning - KHUZICYBER</title>
+    </head>
+    <body>
+        <h1>Hacking Learning</h1>
+        <p>Learn the basics of hacking and ethical hacking practices.</p>
+        <a href="index.html">Back to Home</a>
+    </body>
+    </html>
+    )";
+
+    std::string cybersecurityLearningContent = R"(
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cybersecurity Learning - KHUZICYBER</title>
+    </head>
+    <body>
+        <h1>Cybersecurity Learning</h1>
+        <p>Explore resources to enhance your cybersecurity knowledge.</p>
+        <a href="index.html">Back to Home</a>
+    </body>
+    </html>
+    )";
+
+    createHTMLFile("index.html", indexContent);
+    createHTMLFile("hacking_links.html", hackingLinksContent);
+    createHTMLFile("hacking_learning.html", hackingLearningContent);
+    createHTMLFile("cybersecurity_learning.html", cybersecurityLearningContent);
+
+    return 0;
+}
